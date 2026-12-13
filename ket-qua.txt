@@ -1,0 +1,25 @@
+
+> shop-lab@1.0.0 start
+> node run.js
+
+
+== Mục 2: chưa an toàn ==
+Trước: stock=5, orders=0
+Sau:   stock=0, orders=5 (thành công 5, lỗi 15)
+
+== Mục 3: atomic update + transaction ==
+Trước: stock=5, orders=0
+Sau:   stock=0, orders=5 (thành công 5, lỗi 15)
+
+== Mục 4: 100 lần chuyển tiền ngược chiều song song ==
+Số lỗi: 0
+┌─────────┬────┬─────────┐
+│ (index) │ id │ balance │
+├─────────┼────┼─────────┤
+│ 0       │ 1  │ 1000    │
+│ 1       │ 2  │ 1000    │
+└─────────┴────┴─────────┘
+
+== Mục 5: hai người cùng sửa version 1 ==
+200 title="Sửa bởi A" version=2
+409 Xung đột: bài viết đã được người khác sửa
